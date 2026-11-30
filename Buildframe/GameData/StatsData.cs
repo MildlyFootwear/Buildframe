@@ -148,6 +148,10 @@
         public double extraHit = 0;
         public double speedMultiplier = 1;
         public double multishotDamageMultiplier = 1;
+        public bool combinedRadiation = false;
+        public bool combinedViral = false;
+        public bool combinedCorrosive = false;
+        public bool combinedBlast = false;
 
         public override string ToString()
         {
