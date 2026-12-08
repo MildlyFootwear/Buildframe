@@ -152,6 +152,8 @@
         public bool combinedViral = false;
         public bool combinedCorrosive = false;
         public bool combinedBlast = false;
+        public bool combinedMagnetic = false;
+        public bool combinedGas = false;
 
         public override string ToString()
         {

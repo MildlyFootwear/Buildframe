@@ -171,10 +171,47 @@ namespace Buildframe.Methods.Calculation
 
                 if (!s.tags.Contains("No_Combine"))
                 {
-                    stats.modHeat += s.modHeat;
-                    stats.modCold += s.modCold;
-                    stats.modElectric += s.modElectric;
-                    stats.modToxin += s.modToxin;
+                    if (stats.combinedBlast)
+                    {
+                        stats.modBlast += s.modHeat + s.modCold;
+                    }
+                    if (stats.combinedRadiation)
+                    {
+                        stats.modRadiation += s.modElectric + s.modHeat;
+                    }
+                    if (stats.combinedViral)
+                    {
+                        stats.modViral += s.modToxin + s.modCold;
+                    }
+                    if (stats.combinedCorrosive)
+                    {
+                        stats.modCorrosive += s.modToxin + s.modElectric;
+                    }
+                    if (stats.combinedMagnetic)
+                    {
+                        stats.modMagnetic += s.modElectric + s.modCold;
+                    }
+                    if (stats.combinedGas)
+                    {
+                        stats.modGas += s.modToxin + s.modHeat;
+                    }
+
+                    if (stats.combinedGas == false && stats.combinedBlast == false && stats.combinedRadiation == false)
+                    {
+                        stats.modHeat += s.modHeat;
+                    }
+                    if (stats.combinedBlast == false && stats.combinedMagnetic == false && stats.combinedRadiation == false)
+                    {
+                        stats.modCold += s.modCold;
+                    }
+                    if (stats.combinedRadiation == false && stats.combinedCorrosive == false && stats.combinedMagnetic == false)
+                    {
+                        stats.modElectric += s.modElectric;
+                    }
+                    if (stats.combinedViral == false && stats.combinedCorrosive == false && stats.combinedGas == false)
+                    {
+                        stats.modToxin += s.modToxin;
+                    }
                 } else
                 {
                     stats.modNoCombineHeat += s.modHeat;
