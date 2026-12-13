@@ -19,6 +19,10 @@
     "Buildframe Debug Full": {
       "commandName": "Project",
       "commandLineArgs": "-debug -fulldebug"
+    },
+    "Buildframe Debug MainWin": {
+      "commandName": "Project",
+      "commandLineArgs": "-debug -debugmain"
     }
   }
 }

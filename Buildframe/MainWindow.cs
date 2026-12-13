@@ -346,6 +346,12 @@ namespace Buildframe
                 summedDamage = Damage;
                 summedDPSBurst = DPSBurst;
                 summedDPSSustained = DPSSustained;
+
+                if (DebuggingMainWindow)
+                {
+                    WriteLineIfDebug("\nGenerated stats for " + selectedFiremode.name);
+                    WriteLineIfDebug(StatDisplay.generateStatsDescription(selectedFiremodeWithAppliedStats));
+                }
             }
             else
             {
@@ -475,6 +481,12 @@ namespace Buildframe
                     labelSummedDPSSustainedValue.Text = summedDPSSustained.ToString("#,##0");
                 else
                     labelSummedDPSSustainedValue.Text = "N/A";
+
+                if (DebuggingMainWindow)
+                {
+                    WriteLineIfDebug("\nGenerated stats for radial " + selectedFiremodeRadial.name);
+                    WriteLineIfDebug(StatDisplay.generateStatsDescription(selectedFiremodeRadialWithAppliedStats));
+                }
             }
             else
             {
