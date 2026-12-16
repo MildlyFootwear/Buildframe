@@ -399,6 +399,142 @@ namespace Buildframe.Methods.Calculation
             return returnValue;
         }
 
+        public static StatsData convertDispotionedRiven(StatsData stats)
+        {
+            StatsData newStats = new StatsData();
+
+            int negativeAttributes = 0;
+
+            if (stats.modDamage < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modDamageFaction < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modAttackSpeed < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modReloadTime < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modMagazine < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modSlash < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modImpact < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modPuncture < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modMultishot < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modCriticalChance < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modCriticalDamage < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modStatusChance < 0)
+            {
+                negativeAttributes++;
+            }
+            if (stats.modReserveAmmo < 0)
+            {
+                negativeAttributes++;
+            }
+
+
+
+            int positiveAttributes = 0;
+
+            if (stats.modDamage > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modDamageFaction > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modAttackSpeed > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modReloadTime > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modMagazine > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modSlash > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modImpact > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modPuncture > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modHeat > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modCold > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modElectric > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modToxin > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modMultishot > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modCriticalChance > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modCriticalDamage > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modStatusChance > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modReserveAmmo > 0)
+            {
+                positiveAttributes++;
+            }
+
+
+
+            return newStats;
+        }
     }
 
 }
