@@ -200,17 +200,33 @@ namespace Buildframe.Methods
             {
                 s += "Mod Heat: " + stats.modHeat + "%\n";
             }
+            if (stats.modNoCombineHeat != 0)
+            {
+                s += "Mod Heat (No Combine): " + stats.modNoCombineHeat + "%\n";
+            }
             if (stats.modCold != 0)
             {
                 s += "Mod Cold: " + stats.modCold + "%\n";
+            }
+            if (stats.modNoCombineCold != 0)
+            {
+                s += "Mod Cold (No Combine): " + stats.modNoCombineCold + "%\n";
             }
             if (stats.modElectric != 0)
             {
                 s += "Mod Electric: " + stats.modElectric + "%\n";
             }
+            if (stats.modNoCombineElectric != 0)
+            {
+                s += "Mod Electric (No Combine): " + stats.modNoCombineElectric + "%\n";
+            }
             if (stats.modToxin != 0)
             {
                 s += "Mod Toxin: " + stats.modToxin + "%\n";
+            }
+            if (stats.modNoCombineToxin != 0)
+            {
+                s += "Mod Toxin (No Combine): " + stats.modNoCombineToxin + "%\n";
             }
             if (stats.modTau != 0)
             {
