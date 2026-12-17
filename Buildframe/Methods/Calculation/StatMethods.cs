@@ -315,7 +315,7 @@ namespace Buildframe.Methods.Calculation
                 }
                 else if (s.tags.Contains("Extra_Hit"))
                 {
-                    if (!stats.incarnon)
+                    if (!stats.incarnon || s.tags.Contains("Extra_Hit_For_Incarnon"))
                     {
                         stats.extraHit += s.finalDamagePercentage / 100;
                     }
