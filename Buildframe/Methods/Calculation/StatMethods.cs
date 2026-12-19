@@ -457,6 +457,10 @@ namespace Buildframe.Methods.Calculation
             {
                 negativeAttributes++;
             }
+            if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf"))
+            {
+                negativeAttributes++;
+            }
 
 
 
@@ -531,7 +535,25 @@ namespace Buildframe.Methods.Calculation
                 positiveAttributes++;
             }
 
+            if (positiveAttributes == 2 && negativeAttributes == 0)
+            {
 
+            }
+
+            if (positiveAttributes == 3 && negativeAttributes == 0)
+            {
+
+            }
+
+            if (positiveAttributes == 2 && negativeAttributes == 1)
+            {
+
+            }
+
+            if (positiveAttributes == 3 && negativeAttributes == 1)
+            {
+
+            }
 
             return newStats;
         }
