@@ -457,7 +457,7 @@ namespace Buildframe.Methods.Calculation
             {
                 negativeAttributes++;
             }
-            if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf"))
+            if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf") || stats.name.Contains("+Recoil"))
             {
                 negativeAttributes++;
             }
@@ -534,25 +534,80 @@ namespace Buildframe.Methods.Calculation
             {
                 positiveAttributes++;
             }
+            if (stats.punchthrough > 0)
+            {
+                positiveAttributes++;
+            }
+
+            if (stats.name.Contains("+Z") || stats.name.Contains("/Z"))
+            {
+                positiveAttributes++;
+            }
+            if (stats.name.Contains("+Grin") || stats.name.Contains("/Grin"))
+            {
+                positiveAttributes++;
+            }
+            if (stats.name.Contains("+Corp") || stats.name.Contains("/Corp"))
+            {
+                positiveAttributes++;
+            }
+            if (stats.name.Contains("+Inf") || stats.name.Contains("/Inf"))
+            {
+                positiveAttributes++;
+            }
+            if (stats.name.Contains("-Recoil") || stats.name.Contains("/Recoil"))
+            {
+                positiveAttributes++;
+            }
+
+            if (stats.modStatusDamage > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modAmmoEfficiency > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modBlast > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modRadiation > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modViral > 0)
+            {
+                positiveAttributes++;
+            }
+            if (stats.modCorrosive > 0)
+            {
+                positiveAttributes++;
+            }
 
             if (positiveAttributes == 2 && negativeAttributes == 0)
             {
 
-            }
 
-            if (positiveAttributes == 3 && negativeAttributes == 0)
+
+            } else if (positiveAttributes == 3 && negativeAttributes == 0)
             {
 
-            }
 
-            if (positiveAttributes == 2 && negativeAttributes == 1)
+
+            } else if(positiveAttributes == 2 && negativeAttributes == 1)
             {
 
-            }
 
-            if (positiveAttributes == 3 && negativeAttributes == 1)
+
+            } else if (positiveAttributes == 3 && negativeAttributes == 1)
             {
 
+
+
+            } else
+            {
+                MessageBox.Show("Riven disposition conversion failed for " + stats.name + " - " + stats.id + ".\n\nPositive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes, "Riven Disposition Conversion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
             return newStats;
