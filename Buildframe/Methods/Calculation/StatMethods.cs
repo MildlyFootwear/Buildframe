@@ -534,10 +534,6 @@ namespace Buildframe.Methods.Calculation
             {
                 positiveAttributes++;
             }
-            if (stats.punchthrough > 0)
-            {
-                positiveAttributes++;
-            }
 
             if (stats.name.Contains("+Z") || stats.name.Contains("/Z"))
             {
