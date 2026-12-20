@@ -405,9 +405,12 @@ namespace Buildframe.Methods.Calculation
 
             int negativeAttributes = 0;
 
+            bool promptModeSelect = false;
+
             if (stats.modDamage < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modDamageFaction < 0)
             {
@@ -416,14 +419,17 @@ namespace Buildframe.Methods.Calculation
             if (stats.modAttackSpeed < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modReloadTime < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modMagazine < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modSlash < 0)
             {
@@ -440,22 +446,27 @@ namespace Buildframe.Methods.Calculation
             if (stats.modMultishot < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modCriticalChance < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modCriticalDamage < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modStatusChance < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modReserveAmmo < 0)
             {
                 negativeAttributes++;
+                promptModeSelect = true;
             }
             if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf") || stats.name.Contains("+Recoil"))
             {
@@ -469,6 +480,7 @@ namespace Buildframe.Methods.Calculation
             if (stats.modDamage > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modDamageFaction > 0)
             {
@@ -477,14 +489,17 @@ namespace Buildframe.Methods.Calculation
             if (stats.modAttackSpeed > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modReloadTime > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modMagazine > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modSlash > 0)
             {
@@ -517,20 +532,29 @@ namespace Buildframe.Methods.Calculation
             if (stats.modMultishot > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modCriticalChance > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modCriticalDamage > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modStatusChance > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modReserveAmmo > 0)
+            {
+                positiveAttributes++;
+                promptModeSelect = true;
+            }
+            if (stats.punchthrough > 0)
             {
                 positiveAttributes++;
             }
@@ -581,29 +605,157 @@ namespace Buildframe.Methods.Calculation
                 positiveAttributes++;
             }
 
+            if (positiveAttributes == 1)
+            {
+                WriteLineIfDebug(stats.name + " is only +1, using failsafe of assuming 2.");
+                positiveAttributes++;
+            }
+
+
+            int changedStats = 0;
+
+            int mode = 0; // 1 = rifle, 2 = shotgun, 3 = pistol, 4 = archgun, 5 = melee
+
+
+
             if (positiveAttributes == 2 && negativeAttributes == 0)
             {
 
+                WriteLineIfDebug(stats.name + " is +2");
+                if (mode == 1)
+                {
+                    if (stats.modDamage > 0 && (stats.modDamage < 176.4 || stats.modDamage > 215.6))
+                    {
+                        newStats.modDamage = 200;
+                        changedStats++;
+                    }
+
+                    if (stats.modAttackSpeed > 0 && (stats.modAttackSpeed < 64.2 || stats.modAttackSpeed > 78.4))
+                    {
+                        newStats.modAttackSpeed = 71.3;
+                        changedStats++;
+                    }
+
+
+                    if (stats.modReloadTime > 0 && (stats.modReloadTime < 53.5 || stats.modReloadTime > 65.3))
+                    {
+                        newStats.modReloadTime = 59.4;
+                        changedStats++;
+                    }
+
+
+                    if (stats.modMultishot > 0 && (stats.modMultishot < 96.2 || stats.modMultishot > 117.6))
+                    {
+                        newStats.modMultishot = 107;
+                        changedStats++;
+                    }
+                    if (stats.modCriticalChance > 0 && (stats.modCriticalChance < 160.4 || stats.modCriticalChance > 196))
+                    {
+                        newStats.modCriticalChance = 178.2; 
+                        changedStats++;
+                    }
+                    if (stats.modCriticalDamage > 0 && (stats.modCriticalDamage < 128.3 || stats.modCriticalDamage > 156.8))
+                    {
+                        newStats.modCriticalDamage = 142.55;
+                        changedStats++;
+                    }
+                    if (stats.modStatusChance > 0 && (stats.modStatusChance < 96.2 || stats.modStatusChance > 117.6))
+                    {
+                        newStats.modStatusChance = 107;
+                        changedStats++;
+                    }
+
+                    if (stats.modMagazine > 0 && (stats.modMagazine < 53.5 || stats.modMagazine > 65.3))
+                    {
+                        newStats.modMagazine = 59.4;
+                        changedStats++;
+                    }
+
+
+                }
+                if (stats.modDamageFaction > 0 && stats.modDamageFaction < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modSlash > 0 && stats.modSlash < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modImpact > 0 && stats.modImpact < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modPuncture > 0 && stats.modPuncture < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modHeat > 0 && stats.modHeat < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modCold > 0 && stats.modCold < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modElectric > 0 && stats.modElectric < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modToxin > 0 && stats.modToxin < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.punchthrough > 0 && stats.punchthrough < 0)
+                {
+                    changedStats++;
+                }
+
+                if (stats.modStatusDamage > 0 && stats.modStatusDamage < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modAmmoEfficiency > 0 && stats.modAmmoEfficiency < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modBlast > 0 && stats.modBlast < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modRadiation > 0 && stats.modRadiation < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modViral > 0 && stats.modViral < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modCorrosive > 0 && stats.modCorrosive < 0)
+                {
+                    changedStats++;
+                }
 
 
             } else if (positiveAttributes == 3 && negativeAttributes == 0)
             {
 
-
+                WriteLineIfDebug(stats.name + " is +3");
 
             } else if(positiveAttributes == 2 && negativeAttributes == 1)
             {
 
-
+                WriteLineIfDebug(stats.name + " is +2 -1");
 
             } else if (positiveAttributes == 3 && negativeAttributes == 1)
             {
 
-
+                WriteLineIfDebug(stats.name + " is +3 -1");
 
             } else
             {
+                WriteLineIfDebug(stats.name + " is +3-1");
                 MessageBox.Show("Riven disposition conversion failed for " + stats.name + " - " + stats.id + ".\n\nPositive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes, "Riven Disposition Conversion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                WriteLineIfDebug("Riven disposition conversion failed for " + stats.name + " - " + stats.id + ".\n\nPositive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes);
             }
 
             return newStats;
