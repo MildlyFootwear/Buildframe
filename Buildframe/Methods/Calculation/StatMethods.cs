@@ -399,9 +399,9 @@ namespace Buildframe.Methods.Calculation
             return returnValue;
         }
 
-        public static StatsData convertDispotionedRiven(StatsData stats)
+        public static StatsData convertDispositionedRiven(StatsData stats)
         {
-            StatsData newStats = new StatsData();
+            StatsData newStats = (StatsData)stats.Clone();
 
             int negativeAttributes = 0;
 
