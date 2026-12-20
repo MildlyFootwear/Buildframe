@@ -1,3 +1,4 @@
+using Buildframe.GameData;
 using Buildframe.Methods;
 using System.Collections.Immutable;
 
@@ -39,7 +40,6 @@ namespace Buildframe
             if (argsL.IndexOf("-debugstatmanip") != -1)
                 DebuggingStatManip = true;
 
-
             if (argsL.IndexOf("-resetappconfig") != -1)
             {
                 Settings.Default.Reset();
@@ -64,6 +64,25 @@ namespace Buildframe
             if (ToolDebug)
             {
                 AllocConsole();
+            }
+
+
+            if (argsL.IndexOf("-convertrivens") != -1)
+            {
+                LoadAndSave.loadModFiles();
+
+                WriteLineIfDebug("Converting Rivens...");
+
+                foreach (StatsData stats in CommonVars.modStats.Values)
+                {
+                    if (stats.name.Contains("Riven"))
+                    {
+                        Methods.Calculation.StatMethods.convertDispositionedRiven(stats);
+                    }
+                }
+
+                MessageBox.Show("Rivens converted.", ToolName);
+                return;
             }
 
             if (!Settings.Default.ShownOpeningMessage)

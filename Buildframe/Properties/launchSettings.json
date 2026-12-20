@@ -23,6 +23,10 @@
     "Buildframe Debug MainWin": {
       "commandName": "Project",
       "commandLineArgs": "-debug -debugmain"
+    },
+    "BF CONVERT RIVENS": {
+      "commandName": "Project",
+      "commandLineArgs": "-debug -convertrivens"
     }
   }
 }
