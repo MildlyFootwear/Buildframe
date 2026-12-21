@@ -516,18 +516,22 @@ namespace Buildframe.Methods.Calculation
             if (stats.modHeat > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modCold > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modElectric > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modToxin > 0)
             {
                 positiveAttributes++;
+                promptModeSelect = true;
             }
             if (stats.modMultishot > 0)
             {
@@ -611,6 +615,12 @@ namespace Buildframe.Methods.Calculation
                 positiveAttributes++;
             }
 
+            if (positiveAttributes == 1)
+            {
+                WriteLineIfDebug(stats.name + " is only +1, using failsafe of assuming 2.");
+                positiveAttributes++;
+            }
+
 
             int changedStats = 0;
 
@@ -671,9 +681,31 @@ namespace Buildframe.Methods.Calculation
                         changedStats++;
                     }
 
-
+                if (stats.modStatusDamage > 0 && stats.modStatusDamage < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modAmmoEfficiency > 0 && stats.modAmmoEfficiency < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modBlast > 0 && stats.modBlast < 0)
+                {
+                    changedStats++;
                 }
                 if (stats.modDamageFaction > 0 && stats.modDamageFaction < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modViral > 0 && stats.modViral < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modReloadTime > 0 && stats.modReloadTime < 0)
+                {
+                    changedStats++;
+                }
+                if (stats.modMagazine > 0 && stats.modMagazine < 0)
                 {
                     changedStats++;
                 }
