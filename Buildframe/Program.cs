@@ -1,5 +1,6 @@
 using Buildframe.GameData;
 using Buildframe.Methods;
+using Buildframe.Methods.Calculation;
 using System.Collections.Immutable;
 
 namespace Buildframe
@@ -77,7 +78,7 @@ namespace Buildframe
                 {
                     if (stats.name.Contains("Riven"))
                     {
-                        Methods.Calculation.StatMethods.convertDispositionedRiven(stats);
+                        RivenStatConversion.convertDispositionedRiven(stats);
                     }
                 }
 
