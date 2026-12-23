@@ -407,6 +407,62 @@ namespace Buildframe.Methods.Calculation
                         changedStats++;
                     }
                 }
+                else if (mode == 4)
+                {
+                    // archgun
+
+                    if (stats.modDamage > 0 && (stats.modDamage < 106.8 || stats.modDamage > 130.5))
+                    {
+                        newStats.modDamage = 118.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modAttackSpeed > 0 && (stats.modAttackSpeed < 64.2 || stats.modAttackSpeed > 78.4))
+                    {
+                        newStats.modAttackSpeed = 71.3;
+                        changedStats++;
+                    }
+
+
+                    if (stats.modReloadTime > 0 && (stats.modReloadTime < 106.8 || stats.modReloadTime > 130.5))
+                    {
+                        newStats.modReloadTime = 118.65;
+                        changedStats++;
+                    }
+
+
+                    if (stats.modMultishot > 0 && (stats.modMultishot < 64.5 || stats.modMultishot > 78.8))
+                    {
+                        newStats.modMultishot = 71.65;
+                        changedStats++;
+                    }
+                    if (stats.modCriticalChance > 0 && (stats.modCriticalChance < 106.8 || stats.modCriticalChance > 130.5))
+                    {
+                        newStats.modCriticalChance = 118.65;
+                        changedStats++;
+                    }
+                    if (stats.modCriticalDamage > 0 && (stats.modCriticalDamage < 85.6 || stats.modCriticalDamage > 104.7))
+                    {
+                        newStats.modCriticalDamage = 95.15;
+                        changedStats++;
+                    }
+                    if (stats.modStatusChance > 0 && (stats.modStatusChance < 64.5 || stats.modStatusChance > 78.8))
+                    {
+                        newStats.modStatusChance = 71.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modReserveAmmo > 0 && (stats.modReserveAmmo < 106.8 || stats.modReserveAmmo > 130.5))
+                    {
+                        newStats.modReserveAmmo = 118.65;
+                        changedStats++;
+                    }
+                    if (stats.modMagazine > 0 && (stats.modMagazine < 64.5 || stats.modMagazine > 78.8))
+                    {
+                        newStats.modMagazine = 71.65;
+                        changedStats++;
+                    }
+                }
 
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 96.2 || stats.modStatusDamage > 117.6))
