@@ -464,6 +464,77 @@ namespace Buildframe.Methods.Calculation
                     }
                 }
 
+                 
+                // elements & IPS
+
+                if (mode != 4)
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 96.2 || stats.modCold > 117.6))
+                    {
+                        newStats.modCold = 106.9;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 96.2 || stats.modElectric > 117.6))
+                    {
+                        newStats.modElectric = 106.9;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 96.2 || stats.modHeat > 117.6))
+                    {
+                        newStats.modHeat = 106.9;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 96.2 || stats.modToxin > 117.6))
+                    {
+                        newStats.modToxin = 106.9;
+                        changedStats++;
+                    }
+
+                }
+                else
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 128 || stats.modCold > 156.4))
+                    {
+                        newStats.modCold = 142.2;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 128 || stats.modElectric > 156.4))
+                    {
+                        newStats.modElectric = 142.2;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 128 || stats.modHeat > 156.4))
+                    {
+                        newStats.modHeat = 142.2;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 128 || stats.modToxin > 156.4))
+                    {
+                        newStats.modToxin = 142.2;
+                        changedStats++;
+                    }
+
+                }
+
+                if (stats.modImpact > 0 && (stats.modImpact < 192.5 || stats.modImpact > 235.2))
+                {
+                    newStats.modImpact = 213.85;
+                    changedStats++;
+                }
+                if (stats.modPuncture > 0 && (stats.modPuncture < 192.5 || stats.modPuncture > 235.2))
+                {
+                    newStats.modPuncture = 213.85;
+                    changedStats++;
+                }
+                if (stats.modSlash > 0 && (stats.modSlash < 192.5 || stats.modSlash > 235.2))
+                {
+                    newStats.modSlash = 213.85;
+                    changedStats++;
+                }
+
+                // spliced stats
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 96.2 || stats.modStatusDamage > 117.6))
                 {
@@ -734,6 +805,75 @@ namespace Buildframe.Methods.Calculation
 
                 }
 
+                // elements & IPS
+
+                if (mode != 4)
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 72.9 || stats.modCold > 89.1))
+                    {
+                        newStats.modCold = 80.9;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 72.9 || stats.modElectric > 89.1))
+                    {
+                        newStats.modElectric = 80.9;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 72.9 || stats.modHeat > 89.1))
+                    {
+                        newStats.modHeat = 80.9;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 72.9 || stats.modToxin > 89.1))
+                    {
+                        newStats.modToxin = 80.9;
+                        changedStats++;
+                    }
+
+                } else
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 97 || stats.modCold > 118.5))
+                    {
+                        newStats.modCold = 107.75;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 97 || stats.modElectric > 118.5))
+                    {
+                        newStats.modElectric = 107.75;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 97 || stats.modHeat > 118.5))
+                    {
+                        newStats.modHeat = 107.75;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 97 || stats.modToxin > 118.5))
+                    {
+                        newStats.modToxin = 107.75;
+                        changedStats++;
+                    }
+
+                }
+
+                if (stats.modImpact > 0 && (stats.modImpact < 145.8 || stats.modImpact > 178.2))
+                {
+                    newStats.modImpact = 162.0;
+                    changedStats++;
+                }
+                if (stats.modPuncture > 0 && (stats.modPuncture < 145.8 || stats.modPuncture > 178.2))
+                {
+                    newStats.modPuncture = 162.0;
+                    changedStats++;
+                }
+                if (stats.modSlash > 0 && (stats.modSlash < 145.8 || stats.modSlash > 178.2))
+                {
+                    newStats.modSlash = 162.0;
+                    changedStats++;
+                }
+
+                // spliced stats
 
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 36.4 || stats.modAmmoEfficiency > 44.5))
                 {
@@ -774,6 +914,156 @@ namespace Buildframe.Methods.Calculation
             {
 
                 WriteLineIfDebug(stats.name + " is +2 -1");
+
+                if (mode == 1)
+                {
+                    // rifle
+
+                    if (stats.modReserveAmmo > 0 && (stats.modReserveAmmo < 66.8 || stats.modReserveAmmo > 81.6))
+                    {
+                        newStats.modReserveAmmo = 74.2;
+                        changedStats++;
+                    }
+
+                    if (stats.modCriticalChance > 0 && (stats.modCriticalChance < 200.5 || stats.modCriticalChance > 245))
+                    {
+                        newStats.modCriticalChance = 222.75;
+                        changedStats++;
+                    }
+                    if (stats.modCriticalDamage > 0 && (stats.modCriticalDamage < 160.4 || stats.modCriticalDamage > 196))
+                    {
+                        newStats.modCriticalDamage = 178;
+                        changedStats++;
+                    }
+
+                    if (stats.modDamage > 0 && (stats.modDamage < 220.5 || stats.modDamage > 269.5))
+                    {
+                        newStats.modDamage = 245;
+                        changedStats++;
+                    }
+
+                    if (stats.modAttackSpeed > 0 && (stats.modAttackSpeed < 80.2 || stats.modAttackSpeed > 98.1))
+                    {
+                        newStats.modAttackSpeed = 89.15;
+                        changedStats++;
+                    }
+
+                    if (stats.modMagazine > 0 && (stats.modMagazine < 66.8 || stats.modMagazine > 81.7))
+                    {
+                        newStats.modMagazine = 74.25;
+                        changedStats++;
+                    }
+
+                    if (stats.modMultishot > 0 && (stats.modMultishot < 120.3 || stats.modMultishot > 147))
+                    {
+                        newStats.modMultishot = 133.5;
+                        changedStats++;
+                    }
+
+                    if (stats.modReloadTime > 0 && (stats.modReloadTime < 66.8 || stats.modReloadTime > 81.7))
+                    {
+                        newStats.modReloadTime = 74.25;
+                        changedStats++;
+                    }
+
+                    if (stats.modStatusChance > 0 && (stats.modStatusChance < 120.3 || stats.modStatusChance > 147))
+                    {
+                        newStats.modStatusChance = 133.5;
+                        changedStats++;
+                    }
+
+                    // penalized stat
+
+                    if (stats.modReserveAmmo < 0 && (stats.modReserveAmmo < -32.6  || stats.modReserveAmmo > -26.7))
+                    {
+                        newStats.modReserveAmmo = -29.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modCriticalChance < 0 && (stats.modCriticalChance < -98 || stats.modCriticalChance > -80.2))
+                    {
+                        newStats.modCriticalChance = -89.1;
+                        changedStats++;
+                    }
+                    if (stats.modCriticalDamage < 0 && (stats.modCriticalDamage < -78.4 || stats.modCriticalDamage > -64.2))
+                    {
+                        newStats.modCriticalDamage = -71.3;
+                        changedStats++;
+                    }
+
+                    if (stats.modDamage < 0 && (stats.modDamage < -107.8 || stats.modDamage > -88.2))
+                    {
+                        newStats.modDamage = -98.0;
+                        changedStats++;
+                    }
+
+                    if (stats.modAttackSpeed < 0 && (stats.modAttackSpeed < -39.2 || stats.modAttackSpeed > -32.1))
+                    {
+                        newStats.modAttackSpeed = -35.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modMagazine < 0 && (stats.modMagazine < -32.7 || stats.modMagazine > -26.7))
+                    {
+                        newStats.modMagazine = -29.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modMultishot < 0 && (stats.modMultishot < -58.8 || stats.modMultishot > -48.1))
+                    {
+                        newStats.modMultishot = -53.45;
+                        changedStats++;
+                    }
+
+                    if (stats.modReloadTime < 0 && (stats.modReloadTime < -32.7 || stats.modReloadTime > -26.7))
+                    {
+                        newStats.modReloadTime = -29.65;
+                        changedStats++;
+                    }
+
+                    if (stats.modStatusChance < 0 && (stats.modStatusChance < -58.8 || stats.modStatusChance > -48.1))
+                    {
+                        newStats.modStatusChance = -53.45;
+                        changedStats++;
+                    }
+
+                }
+
+
+
+                if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 60.1 || stats.modAmmoEfficiency > 73.5))
+                {
+                    stats.modAmmoEfficiency = 66.8;
+                    changedStats++;
+                }
+
+                if (stats.modBlast > 0 && (stats.modBlast < 120.3 || stats.modBlast > 147))
+                {
+                    stats.modBlast = 133.65;
+                    changedStats++;
+                }
+                if (stats.modRadiation > 0 && (stats.modRadiation < 120.3 || stats.modRadiation > 147))
+                {
+                    stats.modRadiation = 133.65;
+                    changedStats++;
+                }
+                if (stats.modViral > 0 && (stats.modViral < 120.3 || stats.modViral > 147))
+                {
+                    stats.modViral = 133.65;
+                    changedStats++;
+                }
+                if (stats.modCorrosive > 0 && (stats.modCorrosive < 120.3 || stats.modCorrosive > 147))
+                {
+                    stats.modCorrosive = 133.65;
+                    changedStats++;
+                }
+
+                if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 120.3 || stats.modStatusDamage > 147))
+                {
+                    stats.modStatusDamage = 133.65;
+                    changedStats++;
+                }
+
 
             }
             else if (positiveAttributes == 3 && negativeAttributes == 1)
