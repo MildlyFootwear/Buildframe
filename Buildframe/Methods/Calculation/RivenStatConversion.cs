@@ -464,7 +464,7 @@ namespace Buildframe.Methods.Calculation
                     }
                 }
 
-                 
+                
                 // elements & IPS
 
                 if (mode != 4)
@@ -1030,6 +1030,94 @@ namespace Buildframe.Methods.Calculation
                 }
 
 
+                // elements & IPS
+
+                if (mode != 4)
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 120.3 || stats.modCold > 147))
+                    {
+                        newStats.modCold = 133.65;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 120.3 || stats.modElectric > 147))
+                    {
+                        newStats.modElectric = 133.65;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 120.3 || stats.modHeat > 147))
+                    {
+                        newStats.modHeat = 133.65;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 120.3 || stats.modToxin > 147))
+                    {
+                        newStats.modToxin = 133.65;
+                        changedStats++;
+                    }
+
+                }
+                else
+                {
+
+                    if (stats.modCold > 0 && (stats.modCold < 160 || stats.modCold > 195.5))
+                    {
+                        newStats.modCold = 177.75;
+                        changedStats++;
+                    }
+                    if (stats.modElectric > 0 && (stats.modElectric < 160 || stats.modElectric > 195.5))
+                    {
+                        newStats.modElectric = 177.75;
+                        changedStats++;
+                    }
+                    if (stats.modHeat > 0 && (stats.modHeat < 160 || stats.modHeat > 195.5))
+                    {
+                        newStats.modHeat = 177.75;
+                        changedStats++;
+                    }
+                    if (stats.modToxin > 0 && (stats.modToxin < 160 || stats.modToxin > 195.5))
+                    {
+                        newStats.modToxin = 177.75;
+                        changedStats++;
+                    }
+
+                }
+
+                if (stats.modImpact > 0 && (stats.modImpact < 240.6 || stats.modImpact > 294))
+                {
+                    newStats.modImpact = 267.3;
+                    changedStats++;
+                }
+                if (stats.modPuncture > 0 && (stats.modPuncture < 240.6 || stats.modPuncture > 294))
+                {
+                    newStats.modPuncture = 267.3;
+                    changedStats++;
+                }
+                if (stats.modSlash > 0 && (stats.modSlash < 240.6 || stats.modSlash > 294))
+                {
+                    newStats.modSlash = 267.3;
+                    changedStats++;
+                }
+
+                // penalized IPS
+
+                if (stats.modImpact < 0 && (stats.modImpact < -117.6 || stats.modImpact > -96.2))
+                {
+                    newStats.modImpact = -106.9;
+                    changedStats++;
+                }
+                if (stats.modPuncture < 0 && (stats.modPuncture < -117.6 || stats.modPuncture > -96.2))
+                {
+                    newStats.modPuncture = -106.9;
+                    changedStats++;
+                }
+                if (stats.modSlash < 0 && (stats.modSlash < -117.6 || stats.modSlash > -96.2))
+                {
+                    newStats.modSlash = -106.9;
+                    changedStats++;
+                }
+
+                // spliced stats
 
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 60.1 || stats.modAmmoEfficiency > 73.5))
                 {
