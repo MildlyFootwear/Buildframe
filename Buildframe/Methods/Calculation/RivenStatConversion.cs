@@ -232,7 +232,46 @@ namespace Buildframe.Methods.Calculation
 
             int mode = 0; // 1 = rifle, 2 = shotgun, 3 = secondary, 4 = archgun, 5 = melee
 
+            foreach (string s in stats.tags.Split(' '))
+            {
+                if (s.IndexOf("WeaponName_") == 0)
+                {
+                    string name = s.Replace("WeaponName_", "").Replace("_", " ");
+                    foreach (WeaponData w in CommonVars.weaponStats.Values)
+                    {
+                        if (w.name.IndexOf(name) == 0)
+                        {
+                            if (w.tags.Contains("Pistol") || w.tags.Contains("Secondary"))
+                            {
+                                mode = 3;
+                            } else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
+                            {
+                                mode = 1;
+                            } else if (w.tags.Contains("Shotgun"))
+                            {
+                                mode = 2;
+                            } else if (w.tags.Contains("Archgun"))
+                            {
+                                mode = 4;
+                            }
+                            else if (w.tags.Contains("Melee"))
+                            {
+                                mode = 5;
+                            }
+                        }
+                        if (mode != 0)
+                        {
+                            break;
+                        }    
+                    }
+                }
+            }
 
+            if (mode == 0)
+            {
+                WriteLineIfDebug("Failed to determine weapon type for " + stats.name);
+                return stats;
+            }
 
             if (positiveAttributes == 2 && negativeAttributes == 0)
             {

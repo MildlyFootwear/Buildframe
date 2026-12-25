@@ -70,6 +70,8 @@ namespace Buildframe
 
             if (argsL.IndexOf("-convertrivens") != -1)
             {
+                LoadAndSave.loadFireModeFiles();
+                LoadAndSave.loadWeaponFiles();
                 LoadAndSave.loadModFiles();
 
                 WriteLineIfDebug("Converting Rivens...");
