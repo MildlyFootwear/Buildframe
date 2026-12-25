@@ -215,16 +215,10 @@ namespace Buildframe.Methods.Calculation
                 positiveAttributes++;
             }
 
-            if (positiveAttributes == 1)
+            if (positiveAttributes < 2)
             {
-                WriteLineIfDebug(stats.name + " is only +1, using failsafe of assuming 2.");
-                positiveAttributes++;
-            }
-
-            if (positiveAttributes == 1)
-            {
-                WriteLineIfDebug(stats.name + " is only +1, using failsafe of assuming 2.");
-                positiveAttributes++;
+                WriteLineIfDebug(stats.name + " is using failsafe of assuming 2.");
+                positiveAttributes = 2;
             }
 
 
@@ -244,13 +238,16 @@ namespace Buildframe.Methods.Calculation
                             if (w.tags.Contains("Pistol") || w.tags.Contains("Secondary"))
                             {
                                 mode = 3;
-                            } else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
-                            {
-                                mode = 1;
-                            } else if (w.tags.Contains("Shotgun"))
+                            }
+                            else if (w.tags.Contains("Shotgun"))
                             {
                                 mode = 2;
-                            } else if (w.tags.Contains("Archgun"))
+                            }
+                            else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
+                            {
+                                mode = 1;
+                            }
+                            else if (w.tags.Contains("Archgun"))
                             {
                                 mode = 4;
                             }
