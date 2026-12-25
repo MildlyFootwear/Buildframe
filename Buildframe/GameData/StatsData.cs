@@ -169,9 +169,9 @@
             return returnString;
         }
 
-        public object Clone()
+        public StatsData Clone()
         {
-            return this.MemberwiseClone();
+            return this.MemberwiseClone() as StatsData;
         }
     }
 }

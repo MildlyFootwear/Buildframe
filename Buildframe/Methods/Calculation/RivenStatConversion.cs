@@ -7,7 +7,7 @@ namespace Buildframe.Methods.Calculation
 
         public static StatsData convertDispositionedRiven(StatsData stats)
         {
-            StatsData newStats = (StatsData)stats.Clone();
+            StatsData newStats = stats.Clone();
 
             int negativeAttributes = 0;
 
