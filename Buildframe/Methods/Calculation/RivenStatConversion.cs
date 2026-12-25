@@ -1504,7 +1504,18 @@ namespace Buildframe.Methods.Calculation
                 MessageBox.Show("Riven disposition conversion failed for " + stats.name + " - " + stats.id + ".\n\nPositive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes, "Riven Disposition Conversion Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 WriteLineIfDebug("Riven disposition conversion failed for " + stats.name + " - " + stats.id + ".\n\nPositive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes);
             }
-
+            if (changedStats > 0)
+            {
+                WriteLineIfDebug("Changed " + changedStats + " stats for " + stats.name + " - " + stats.id + " using mode " + mode);
+                WriteLineIfDebug("Original stats: \n");
+                WriteLineIfDebug(Methods.StatDisplay.generateStatsDescription(stats));
+                WriteLineIfDebug("\nNew stats: \n");
+                WriteLineIfDebug(Methods.StatDisplay.generateStatsDescription(newStats));
+                WriteLineIfDebug();
+            } else
+            {
+                WriteLineIfDebug("No stats were changed for " + stats.name + " - " + stats.id);
+            }
             return newStats;
         }
     }
