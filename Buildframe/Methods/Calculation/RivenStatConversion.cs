@@ -867,7 +867,8 @@ namespace Buildframe.Methods.Calculation
                         changedStats++;
                     }
 
-                } else
+                }
+                else
                 {
 
                     if (stats.modCold > 0 && (stats.modCold < 97 || stats.modCold > 118.5))
