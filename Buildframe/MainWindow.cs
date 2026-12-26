@@ -223,7 +223,14 @@ namespace Buildframe
                 labelCriticalDamageValue.Text = Math.Round(Methods.Calculation.Weapon.calculateModCritDamage(selectedFiremodeWithAppliedStats), 2).ToString() + "x";
                 labelStatusProjectileValue.Text = Math.Round(Methods.Calculation.Weapon.calculateModStatusChance(selectedFiremodeWithAppliedStats), 2).ToString() + "%";
                 labelFireRateValue.Text = Math.Round(speed, 2).ToString();
-                labelMagazineValue.Text = Math.Round(magazine).ToString();
+                if (magazine == 0)
+                {
+                    labelMagazineValue.Text = double.PositiveInfinity.ToString();
+                }
+                else
+                {
+                    labelMagazineValue.Text = Math.Round(magazine).ToString();
+                }
                 labelDirectHitsPerSecondValue.Text = Math.Round(speed * multishot, 2).ToString();
 
                 double directHitStatusDPS = multishot * statusChance / 100 * speed * effectiveStatusDamage;
@@ -330,8 +337,15 @@ namespace Buildframe
                 {
                     labelTotalFireTimeValue.Text = "N/A";
                 }
-
-                labelReloadValue.Text = Math.Round(Methods.Calculation.Weapon.calculateModReloadTime(selectedFiremodeWithAppliedStats), 2).ToString() + "s";
+                double reloadTime = Math.Round(Methods.Calculation.Weapon.calculateModReloadTime(selectedFiremodeWithAppliedStats), 2);
+                if (reloadTime == 0)
+                {
+                    labelReloadValue.Text = "N/A";
+                }
+                else
+                {
+                    labelReloadValue.Text = reloadTime.ToString() + "s";
+                }
                 labelAmmoEfficiencyValue.Text = Math.Round(Methods.Calculation.Weapon.calculateModAmmoEfficiency(selectedFiremodeWithAppliedStats), 2).ToString() + "%";
 
                 labelDamageValue.Text = Damage.ToString("#,##0");
