@@ -500,7 +500,12 @@ namespace Buildframe.Methods.Calculation
                     }
                 }
 
-                
+                if (stats.punchthrough > 0 && (stats.punchthrough < 2.9 || stats.punchthrough > 3.5))
+                {
+                    newStats.punchthrough = 3.3;
+                    changedStats++;
+                }
+
                 // elements & IPS
 
                 if (mode != 4)
@@ -839,6 +844,12 @@ namespace Buildframe.Methods.Calculation
                         changedStats++;
                     }
 
+                }
+
+                if (stats.punchthrough > 0 && (stats.punchthrough < 2.2 || stats.punchthrough > 2.7))
+                {
+                    newStats.punchthrough = 2.4;
+                    changedStats++;
                 }
 
                 // elements & IPS
@@ -1405,6 +1416,12 @@ namespace Buildframe.Methods.Calculation
 
                 }
 
+
+                if (stats.punchthrough > 0 && (stats.punchthrough < 3.6 || stats.punchthrough > 4.4))
+                {
+                    newStats.punchthrough = 4;
+                    changedStats++;
+                }
 
                 // elements & IPS
 
