@@ -221,7 +221,7 @@ namespace Buildframe.Methods.Calculation
 
             if (positiveAttributes < 2)
             {
-                WriteLineIfDebug(stats.name + " is using failsafe of assuming 2.");
+                WriteLineIfDebug(stats.name + " is using failsafe of assuming 2 positiveAttributes.");
                 positiveAttributes = 2;
             }
 
