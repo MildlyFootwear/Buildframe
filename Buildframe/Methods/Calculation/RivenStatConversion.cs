@@ -9,9 +9,11 @@ namespace Buildframe.Methods.Calculation
         {
             StatsData newStats = stats.Clone();
 
-            int negativeAttributes = 0;
-
             bool promptModeSelect = false;
+
+            #region Count negative attributes
+
+            int negativeAttributes = 0;
 
             if (stats.modDamage < 0)
             {
@@ -79,7 +81,9 @@ namespace Buildframe.Methods.Calculation
                 negativeAttributes++;
             }
 
+            #endregion
 
+            #region Count positive attributes
 
             int positiveAttributes = 0;
 
@@ -218,6 +222,8 @@ namespace Buildframe.Methods.Calculation
             {
                 positiveAttributes++;
             }
+
+            #endregion
 
             if (positiveAttributes < 2)
             {
