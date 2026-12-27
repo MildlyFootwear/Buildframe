@@ -74,7 +74,7 @@ namespace Buildframe.Methods.Calculation
                 negativeAttributes++;
                 promptModeSelect = true;
             }
-            if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf") || stats.name.Contains("+Recoil"))
+            if (stats.name.Contains("-Z") || stats.name.Contains("-Grin") || stats.name.Contains("-Corp") || stats.name.Contains("-Inf") || stats.name.Contains("+Recoil") || stats.name.Contains("-SD") || stats.name.Contains("-Status Dur"))
             {
                 negativeAttributes++;
             }
@@ -189,6 +189,10 @@ namespace Buildframe.Methods.Calculation
             {
                 positiveAttributes++;
             }
+            if (stats.name.Contains("/SD") || stats.name.Contains("+SD") || (stats.name.Contains("SD") && !stats.name.Contains("-SD")))
+            {
+                positiveAttributes++;
+            }
 
             if (stats.modStatusDamage > 0)
             {
@@ -224,7 +228,28 @@ namespace Buildframe.Methods.Calculation
 
             int changedStats = 0;
 
-            int mode = 0; // 1 = rifle, 2 = shotgun, 3 = secondary, 4 = archgun, 5 = melee
+            int mode = 0; // 1 = rifle, 2 = shotgun, 3 = secondary, 4 = archgun
+
+            int detectWeapontype(WeaponData w)
+            {
+                if (w.tags.Contains("Pistol") || w.tags.Contains("Secondary"))
+                {
+                    return 3;
+                }
+                else if (w.tags.Contains("Shotgun"))
+                {
+                    return 2;
+                }
+                else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
+                {
+                    return 1;
+                }
+                else if (w.tags.Contains("Archgun"))
+                {
+                    return 4;
+                }
+                return 0;
+            }
 
             if (stats.tags.Contains("WeaponName_"))
             {
@@ -237,26 +262,7 @@ namespace Buildframe.Methods.Calculation
                         {
                             if (w.name.IndexOf(name) == 0)
                             {
-                                if (w.tags.Contains("Pistol") || w.tags.Contains("Secondary"))
-                                {
-                                    mode = 3;
-                                }
-                                else if (w.tags.Contains("Shotgun"))
-                                {
-                                    mode = 2;
-                                }
-                                else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
-                                {
-                                    mode = 1;
-                                }
-                                else if (w.tags.Contains("Archgun"))
-                                {
-                                    mode = 4;
-                                }
-                                else if (w.tags.Contains("Melee"))
-                                {
-                                    mode = 5;
-                                }
+                                mode = detectWeapontype(w);
                             }
                             if (mode != 0)
                             {
@@ -272,26 +278,12 @@ namespace Buildframe.Methods.Calculation
                 {
                     if (w.tags.Contains(stats.tags))
                     {
-                        if (w.tags.Contains("Pistol") || w.tags.Contains("Secondary"))
-                        {
-                            mode = 3;
-                        }
-                        else if (w.tags.Contains("Shotgun"))
-                        {
-                            mode = 2;
-                        }
-                        else if (w.tags.Contains("Rifle") || w.tags.Contains("Sniper") || w.tags.Contains("Primary"))
-                        {
-                            mode = 1;
-                        }
-                        else if (w.tags.Contains("Archgun"))
-                        {
-                            mode = 4;
-                        }
-                        else if (w.tags.Contains("Melee"))
-                        {
-                            mode = 5;
-                        }
+                        mode = detectWeapontype(w);
+                    }
+
+                    if (mode != 0)
+                    {
+                        break;
                     }
                 }
             }
