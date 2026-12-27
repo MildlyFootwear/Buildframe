@@ -92,7 +92,7 @@ namespace Buildframe
                     }
                 }
 
-                MessageBox.Show("Rivens converted.", ToolName);
+                MessageBox.Show("Rivens converted.\n\nNote: most rivens will be a little off as their original disposition was never saved, just the raw stats.", ToolName);
                 return;
             }
 
