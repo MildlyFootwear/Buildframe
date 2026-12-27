@@ -579,32 +579,32 @@ namespace Buildframe.Methods.Calculation
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 96.2 || stats.modStatusDamage > 117.6))
                 {
-                    stats.modStatusDamage = 107;
+                    newStats.modStatusDamage = 107;
                     changedStats++;
                 }
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 48.1 || stats.modAmmoEfficiency > 58.8))
                 {
-                    stats.modAmmoEfficiency = 53.45;
+                    newStats.modAmmoEfficiency = 53.45;
                     changedStats++;
                 }
                 if (stats.modBlast > 0 && (stats.modBlast < 96.2 || stats.modBlast > 117.6))
                 {
-                    stats.modBlast = 107;
+                    newStats.modBlast = 107;
                     changedStats++;
                 }
                 if (stats.modRadiation > 0 && (stats.modRadiation < 96.2 || stats.modRadiation > 117.6))
                 {
-                    stats.modRadiation = 107;
+                    newStats.modRadiation = 107;
                     changedStats++;
                 }
                 if (stats.modViral > 0 && (stats.modViral < 96.2 || stats.modViral > 117.6))
                 {
-                    stats.modViral = 107;
+                    newStats.modViral = 107;
                     changedStats++;
                 }
                 if (stats.modCorrosive > 0 && (stats.modCorrosive < 96.2 || stats.modCorrosive > 117.6))
                 {
-                    stats.modCorrosive = 107;
+                    newStats.modCorrosive = 107;
                     changedStats++;
                 }
 
@@ -925,34 +925,34 @@ namespace Buildframe.Methods.Calculation
 
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 36.4 || stats.modAmmoEfficiency > 44.5))
                 {
-                    stats.modAmmoEfficiency = 40.45;
+                    newStats.modAmmoEfficiency = 40.45;
                     changedStats++;
                 }
 
                 if (stats.modBlast > 0 && (stats.modBlast < 72.9 || stats.modBlast > 89.1))
                 {
-                    stats.modBlast = 80.9;
+                    newStats.modBlast = 80.9;
                     changedStats++;
                 }
                 if (stats.modRadiation > 0 && (stats.modRadiation < 72.9 || stats.modRadiation > 89.1))
                 {
-                    stats.modRadiation = 80.9;
+                    newStats.modRadiation = 80.9;
                     changedStats++;
                 }
                 if (stats.modViral > 0 && (stats.modViral < 72.9 || stats.modViral > 89.1))
                 {
-                    stats.modViral = 80.9;
+                    newStats.modViral = 80.9;
                     changedStats++;
                 }
                 if (stats.modCorrosive > 0 && (stats.modCorrosive < 72.9 || stats.modCorrosive > 89.1))
                 {
-                    stats.modCorrosive = 80.9;
+                    newStats.modCorrosive = 80.9;
                     changedStats++;
                 }
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 72.9 || stats.modStatusDamage > 89.1))
                 {
-                    stats.modStatusDamage = 80.9;
+                    newStats.modStatusDamage = 80.9;
                     changedStats++;
                 }
 
@@ -1514,34 +1514,34 @@ namespace Buildframe.Methods.Calculation
 
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 60.1 || stats.modAmmoEfficiency > 73.5))
                 {
-                    stats.modAmmoEfficiency = 66.8;
+                    newStats.modAmmoEfficiency = 66.8;
                     changedStats++;
                 }
 
                 if (stats.modBlast > 0 && (stats.modBlast < 120.3 || stats.modBlast > 147))
                 {
-                    stats.modBlast = 133.65;
+                    newStats.modBlast = 133.65;
                     changedStats++;
                 }
                 if (stats.modRadiation > 0 && (stats.modRadiation < 120.3 || stats.modRadiation > 147))
                 {
-                    stats.modRadiation = 133.65;
+                    newStats.modRadiation = 133.65;
                     changedStats++;
                 }
                 if (stats.modViral > 0 && (stats.modViral < 120.3 || stats.modViral > 147))
                 {
-                    stats.modViral = 133.65;
+                    newStats.modViral = 133.65;
                     changedStats++;
                 }
                 if (stats.modCorrosive > 0 && (stats.modCorrosive < 120.3 || stats.modCorrosive > 147))
                 {
-                    stats.modCorrosive = 133.65;
+                    newStats.modCorrosive = 133.65;
                     changedStats++;
                 }
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 120.3 || stats.modStatusDamage > 147))
                 {
-                    stats.modStatusDamage = 133.65;
+                    newStats.modStatusDamage = 133.65;
                     changedStats++;
                 }
 
@@ -2103,34 +2103,34 @@ namespace Buildframe.Methods.Calculation
 
                 if (stats.modAmmoEfficiency > 0 && (stats.modAmmoEfficiency < 45.6 || stats.modAmmoEfficiency > 55.7))
                 {
-                    stats.modAmmoEfficiency = 50.65;
+                    newStats.modAmmoEfficiency = 50.65;
                     changedStats++;
                 }
 
                 if (stats.modBlast > 0 && (stats.modBlast < 91.1 || stats.modBlast > 112.9))
                 {
-                    stats.modBlast = 102.0;
+                    newStats.modBlast = 102.0;
                     changedStats++;
                 }
                 if (stats.modRadiation > 0 && (stats.modRadiation < 91.1 || stats.modRadiation > 112.9))
                 {
-                    stats.modRadiation = 102.0;
+                    newStats.modRadiation = 102.0;
                     changedStats++;
                 }
                 if (stats.modViral > 0 && (stats.modViral < 91.1 || stats.modViral > 112.9))
                 {
-                    stats.modViral = 102.0;
+                    newStats.modViral = 102.0;
                     changedStats++;
                 }
                 if (stats.modCorrosive > 0 && (stats.modCorrosive < 91.1 || stats.modCorrosive > 112.9))
                 {
-                    stats.modCorrosive = 102.0;
+                    newStats.modCorrosive = 102.0;
                     changedStats++;
                 }
 
                 if (stats.modStatusDamage > 0 && (stats.modStatusDamage < 91.1 || stats.modStatusDamage > 112.9))
                 {
-                    stats.modStatusDamage = 102.0;
+                    newStats.modStatusDamage = 102.0;
                     changedStats++;
                 }
 
@@ -2143,6 +2143,7 @@ namespace Buildframe.Methods.Calculation
             if (changedStats > 0)
             {
                 WriteLineIfDebug("Changed " + changedStats + " stats for " + stats.name + " - " + stats.id + " using mode " + mode);
+                WriteLineIfDebug("Positive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes);
                 WriteLineIfDebug("Original stats: \n");
                 WriteLineIfDebug(Methods.StatDisplay.generateStatsDescription(stats));
                 WriteLineIfDebug("\nNew stats: \n");
