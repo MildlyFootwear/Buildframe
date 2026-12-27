@@ -823,7 +823,7 @@ namespace Buildframe.Methods.Calculation
 
                     if (stats.modCriticalChance > 0 && (stats.modCriticalChance < 80.9 || stats.modCriticalChance > 98.9))
                     {
-                        newStats.modCriticalChance = 135;
+                        newStats.modCriticalChance = 89.9;
                         changedStats++;
                     }
                     if (stats.modCriticalDamage > 0 && (stats.modCriticalDamage < 64.9 || stats.modCriticalDamage > 79.3))
@@ -1236,7 +1236,7 @@ namespace Buildframe.Methods.Calculation
 
                     if (stats.modDamage > 0 && (stats.modDamage < 293.5 || stats.modDamage > 358.7))
                     {
-                        newStats.modDamage = 245;
+                        newStats.modDamage = 326.1;
                         changedStats++;
                     }
 
@@ -2166,6 +2166,7 @@ namespace Buildframe.Methods.Calculation
             }
             if (changedStats > 0)
             {
+                newStats.modified = true;
                 WriteLineIfDebug("Changed " + changedStats + " stats for " + stats.name + " - " + stats.id + " using mode " + mode);
                 WriteLineIfDebug("Positive attributes: " + positiveAttributes + "\nNegative attributes: " + negativeAttributes);
                 WriteLineIfDebug("Original stats: \n");

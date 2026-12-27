@@ -143,7 +143,7 @@
         // Transient stats, not saved to file
 
         public string filePath = "";
-
+        public bool modified = false;
         public double damageMultiplier = 1;
         public double extraHit = 0;
         public double speedMultiplier = 1;

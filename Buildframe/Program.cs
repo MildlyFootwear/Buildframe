@@ -80,7 +80,15 @@ namespace Buildframe
                 {
                     if (stats.name.Contains("Riven"))
                     {
-                        RivenStatConversion.convertDispositionedRiven(stats);
+                        StatsData updatedStats = RivenStatConversion.convertDispositionedRiven(stats);
+                        if (updatedStats.modified)
+                        {
+                            if (MessageBox.Show("Old riven:\n\n" + Methods.StatDisplay.generateStatsDescription(stats) + "\n\nNew riven:\n\n" + Methods.StatDisplay.generateStatsDescription(updatedStats) + "\n\nReplace existing riven?", ToolName, MessageBoxButtons.YesNo) == DialogResult.Yes)
+                            {
+                                LoadAndSave.saveStatToFile(stats.filePath, updatedStats);
+                                WriteLineIfDebug("Updated riven: " + updatedStats.name);
+                            }
+                        } 
                     }
                 }
 
