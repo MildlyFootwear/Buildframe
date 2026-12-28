@@ -92,7 +92,7 @@ namespace Buildframe
                     }
                 }
 
-                MessageBox.Show("Rivens converted.\n\nNote: most rivens will be a little off as their original disposition was never saved, just the raw stats.", ToolName);
+                MessageBox.Show("Rivens converted.\n\nNote: most rivens will be a little off as their original disposition was never saved, just the raw stats.\nIn most circumnstances this will be very minor and only leave them single-digit percentage off overall.", ToolName);
                 return;
             }
 
