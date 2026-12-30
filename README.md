@@ -14,6 +14,11 @@ A reasonable amount of weapons, firemodes, arcanes, mods, and abilities have bee
 
 Several effects have been hardcoded, such as the arcane Secondary Enervate as well as the incarnon perk Devouring/Devastating Attrition found on the Phenmor, Laetum, and Felarx. These can still be manually replicated on the users end, however these should be a more accurate representation of their effects ingame as of the time of writing.
 
+#### Converting Old Rivens to the Newer System
+
+Launch the included executable with the launch argument "-convertrivens" to convert old rivens using the disposition system into rough approximates of them in the disposition-less system.
+Since old dispositions were never kept track of, it's not 1:1 but will only amount to a few percent difference.
+
 #### Hardcoded Effects
 
 To use; add the tag when appropriate, i.e. Secondary Enervate to an arcane or the multishot damage increase to a firemode. These tags are generally meant to be added to effects (firemodes, mods, misc), not the weapon itself.  
