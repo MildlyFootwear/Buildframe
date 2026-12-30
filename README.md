@@ -42,8 +42,9 @@ Semi_Auto_Fire - Caps fire rate at 10. Use for weapons with the fire-mode semi.
 Held_Beam_Fire - Adjusts status damage to scale as if a beam weapon, with multishot increasing individual damage as well as status per second.
 
 Extra_Hit - added to a stat that is meant to represent an extra hit, like Cyte's Resupply or Oraxia's Silken Stride.
+Extra_Hit_For_Incarnon - additional tag to use when the extra hit effect also applies to incarnon firemodes, like Saryn's toxic lash.
 
-NoIncarnonMode - stats containing this tag will still be selectable but won't be applied to incarnon firemodes, i.e. Oraxia's Silken Stride or Cyte's resupply.
+NoIncarnonMode - stats containing this tag will still be selectable but won't be applied to incarnon firemodes.
 
 WeaponName_(insert text) - stats with this tag will show as valid for any weapon whose name starts with the given text.
 
